@@ -14,12 +14,6 @@ public class Building_DrakkenLaserDrill_Beacon_ConcentratedBeam : ThingWithComps
 
     private static readonly Texture2D Tex_Laser = ContentFinder<Texture2D>.Get("DrakkenLaserDrill_Laser/Laser");
 
-    private readonly float MinLaser_Deviation_Range = 12f;
-
-    private readonly float MinLaser_Deviation_Range_Speed = 15f;
-
-    private readonly float MinLaser_Rotate_Speed = 2f;
-
     private readonly float MinLaserPos_A_Range_Limit = 0.4f;
 
     private readonly float MinLaserPos_B_Range_Limit = 0.4f;
@@ -31,6 +25,12 @@ public class Building_DrakkenLaserDrill_Beacon_ConcentratedBeam : ThingWithComps
     private readonly float MinLaserPos_E_Range_Limit = 0.4f;
 
     private readonly float MinLaserPos_F_Range_Limit = 0.4f;
+
+    private readonly float MinLaser_Deviation_Range = 12f;
+
+    private readonly float MinLaser_Deviation_Range_Speed = 15f;
+
+    private readonly float MinLaser_Rotate_Speed = 2f;
     private float Angle;
 
     private Building_DrakkenLaserDrill Building_DrakkenLaserDrill;
@@ -894,17 +894,17 @@ public class Building_DrakkenLaserDrill_Beacon_ConcentratedBeam : ThingWithComps
         var drawPos = Building_DrakkenLaserDrill.DrawPos;
         var vector = new Vector3(RealPos.x, DrawPos.y, RealPos.y);
         var x = 1f;
-        if (LaserScaleTick <= 60)
+        switch (LaserScaleTick)
         {
-            x = LaserScaleTick / 60f;
-        }
-        else if (LaserScaleTick is <= 150 and > 60)
-        {
-            x = 1f;
-        }
-        else if (LaserScaleTick is <= 180 and > 150)
-        {
-            x = 1f - ((LaserScaleTick - 150) / 30f);
+            case <= 60:
+                x = LaserScaleTick / 60f;
+                break;
+            case <= 150:
+                x = 1f;
+                break;
+            case <= 180:
+                x = 1f - ((LaserScaleTick - 150) / 30f);
+                break;
         }
 
         var num = (drawPos - vector).AngleFlat();

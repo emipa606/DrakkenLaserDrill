@@ -4,7 +4,7 @@ using Verse;
 namespace MYDE_DrakkenLaserDrill;
 
 [StaticConstructorOnStartup]
-public class MYDE_TexButton
+public static class MYDE_TexButton
 {
     public static readonly Texture2D Background = SolidColorMaterials.NewSolidColorTexture(Color.gray);
 

@@ -10,9 +10,6 @@ public class Building_DrakkenLaserDrill_Beacon_Mouse : ThingWithComps
 {
     // [수정] 텍스처 캐싱 (성능 최적화)
     private static readonly Texture2D Tex_Laser = ContentFinder<Texture2D>.Get("DrakkenLaserDrill_Laser/Laser");
-    private readonly float MinLaser_Alpha = 0.6f;
-
-    private readonly float MinLaser_Width = 0.3f;
 
     private readonly float MinLaserPos_A_Range_Limit = 0.4f;
 
@@ -25,6 +22,9 @@ public class Building_DrakkenLaserDrill_Beacon_Mouse : ThingWithComps
     private readonly float MinLaserPos_E_Range_Limit = 0.4f;
 
     private readonly float MinLaserPos_F_Range_Limit = 0.4f;
+    private readonly float MinLaser_Alpha = 0.6f;
+
+    private readonly float MinLaser_Width = 0.3f;
     private float Angle;
 
     private Building_DrakkenLaserDrill Building_DrakkenLaserDrill;
@@ -200,20 +200,27 @@ public class Building_DrakkenLaserDrill_Beacon_Mouse : ThingWithComps
 
     private void Get_MinLaserPos_A_Pos()
     {
-        if (MinLaserPos_A_UpOrDown)
+        switch (MinLaserPos_A_UpOrDown)
         {
-            MinLaserPos_A_Range -= 0.01f;
-            if (MinLaserPos_A_Range <= 0f - MinLaserPos_A_Range_Limit)
+            case true:
             {
-                MinLaserPos_A_UpOrDown = false;
+                MinLaserPos_A_Range -= 0.01f;
+                if (MinLaserPos_A_Range <= 0f - MinLaserPos_A_Range_Limit)
+                {
+                    MinLaserPos_A_UpOrDown = false;
+                }
+
+                break;
             }
-        }
-        else if (!MinLaserPos_A_UpOrDown)
-        {
-            MinLaserPos_A_Range += 0.01f;
-            if (MinLaserPos_A_Range >= MinLaserPos_A_Range_Limit)
+            case false:
             {
-                MinLaserPos_A_UpOrDown = true;
+                MinLaserPos_A_Range += 0.01f;
+                if (MinLaserPos_A_Range >= MinLaserPos_A_Range_Limit)
+                {
+                    MinLaserPos_A_UpOrDown = true;
+                }
+
+                break;
             }
         }
 
@@ -233,20 +240,27 @@ public class Building_DrakkenLaserDrill_Beacon_Mouse : ThingWithComps
 
     private void Get_MinLaserPos_B_Pos()
     {
-        if (MinLaserPos_B_UpOrDown)
+        switch (MinLaserPos_B_UpOrDown)
         {
-            MinLaserPos_B_Range -= 0.01f;
-            if (MinLaserPos_B_Range <= 0f - MinLaserPos_B_Range_Limit)
+            case true:
             {
-                MinLaserPos_B_UpOrDown = false;
+                MinLaserPos_B_Range -= 0.01f;
+                if (MinLaserPos_B_Range <= 0f - MinLaserPos_B_Range_Limit)
+                {
+                    MinLaserPos_B_UpOrDown = false;
+                }
+
+                break;
             }
-        }
-        else if (!MinLaserPos_B_UpOrDown)
-        {
-            MinLaserPos_B_Range += 0.01f;
-            if (MinLaserPos_B_Range >= MinLaserPos_B_Range_Limit)
+            case false:
             {
-                MinLaserPos_B_UpOrDown = true;
+                MinLaserPos_B_Range += 0.01f;
+                if (MinLaserPos_B_Range >= MinLaserPos_B_Range_Limit)
+                {
+                    MinLaserPos_B_UpOrDown = true;
+                }
+
+                break;
             }
         }
 
@@ -266,20 +280,27 @@ public class Building_DrakkenLaserDrill_Beacon_Mouse : ThingWithComps
 
     private void Get_MinLaserPos_C_Pos()
     {
-        if (MinLaserPos_C_UpOrDown)
+        switch (MinLaserPos_C_UpOrDown)
         {
-            MinLaserPos_C_Range -= 0.01f;
-            if (MinLaserPos_C_Range <= 0f - MinLaserPos_C_Range_Limit)
+            case true:
             {
-                MinLaserPos_C_UpOrDown = false;
+                MinLaserPos_C_Range -= 0.01f;
+                if (MinLaserPos_C_Range <= 0f - MinLaserPos_C_Range_Limit)
+                {
+                    MinLaserPos_C_UpOrDown = false;
+                }
+
+                break;
             }
-        }
-        else if (!MinLaserPos_C_UpOrDown)
-        {
-            MinLaserPos_C_Range += 0.01f;
-            if (MinLaserPos_C_Range >= MinLaserPos_C_Range_Limit)
+            case false:
             {
-                MinLaserPos_C_UpOrDown = true;
+                MinLaserPos_C_Range += 0.01f;
+                if (MinLaserPos_C_Range >= MinLaserPos_C_Range_Limit)
+                {
+                    MinLaserPos_C_UpOrDown = true;
+                }
+
+                break;
             }
         }
 
@@ -299,20 +320,27 @@ public class Building_DrakkenLaserDrill_Beacon_Mouse : ThingWithComps
 
     private void Get_MinLaserPos_D_Pos()
     {
-        if (MinLaserPos_D_UpOrDown)
+        switch (MinLaserPos_D_UpOrDown)
         {
-            MinLaserPos_D_Range -= 0.01f;
-            if (MinLaserPos_D_Range <= 0f - MinLaserPos_D_Range_Limit)
+            case true:
             {
-                MinLaserPos_D_UpOrDown = false;
+                MinLaserPos_D_Range -= 0.01f;
+                if (MinLaserPos_D_Range <= 0f - MinLaserPos_D_Range_Limit)
+                {
+                    MinLaserPos_D_UpOrDown = false;
+                }
+
+                break;
             }
-        }
-        else if (!MinLaserPos_D_UpOrDown)
-        {
-            MinLaserPos_D_Range += 0.01f;
-            if (MinLaserPos_D_Range >= MinLaserPos_D_Range_Limit)
+            case false:
             {
-                MinLaserPos_D_UpOrDown = true;
+                MinLaserPos_D_Range += 0.01f;
+                if (MinLaserPos_D_Range >= MinLaserPos_D_Range_Limit)
+                {
+                    MinLaserPos_D_UpOrDown = true;
+                }
+
+                break;
             }
         }
 
@@ -332,20 +360,27 @@ public class Building_DrakkenLaserDrill_Beacon_Mouse : ThingWithComps
 
     private void Get_MinLaserPos_E_Pos()
     {
-        if (MinLaserPos_E_UpOrDown)
+        switch (MinLaserPos_E_UpOrDown)
         {
-            MinLaserPos_E_Range -= 0.01f;
-            if (MinLaserPos_E_Range <= 0f - MinLaserPos_E_Range_Limit)
+            case true:
             {
-                MinLaserPos_E_UpOrDown = false;
+                MinLaserPos_E_Range -= 0.01f;
+                if (MinLaserPos_E_Range <= 0f - MinLaserPos_E_Range_Limit)
+                {
+                    MinLaserPos_E_UpOrDown = false;
+                }
+
+                break;
             }
-        }
-        else if (!MinLaserPos_E_UpOrDown)
-        {
-            MinLaserPos_E_Range += 0.01f;
-            if (MinLaserPos_E_Range >= MinLaserPos_E_Range_Limit)
+            case false:
             {
-                MinLaserPos_E_UpOrDown = true;
+                MinLaserPos_E_Range += 0.01f;
+                if (MinLaserPos_E_Range >= MinLaserPos_E_Range_Limit)
+                {
+                    MinLaserPos_E_UpOrDown = true;
+                }
+
+                break;
             }
         }
 
@@ -365,20 +400,27 @@ public class Building_DrakkenLaserDrill_Beacon_Mouse : ThingWithComps
 
     private void Get_MinLaserPos_F_Pos()
     {
-        if (MinLaserPos_F_UpOrDown)
+        switch (MinLaserPos_F_UpOrDown)
         {
-            MinLaserPos_F_Range -= 0.01f;
-            if (MinLaserPos_F_Range <= 0f - MinLaserPos_F_Range_Limit)
+            case true:
             {
-                MinLaserPos_F_UpOrDown = false;
+                MinLaserPos_F_Range -= 0.01f;
+                if (MinLaserPos_F_Range <= 0f - MinLaserPos_F_Range_Limit)
+                {
+                    MinLaserPos_F_UpOrDown = false;
+                }
+
+                break;
             }
-        }
-        else if (!MinLaserPos_F_UpOrDown)
-        {
-            MinLaserPos_F_Range += 0.01f;
-            if (MinLaserPos_F_Range >= MinLaserPos_F_Range_Limit)
+            case false:
             {
-                MinLaserPos_F_UpOrDown = true;
+                MinLaserPos_F_Range += 0.01f;
+                if (MinLaserPos_F_Range >= MinLaserPos_F_Range_Limit)
+                {
+                    MinLaserPos_F_UpOrDown = true;
+                }
+
+                break;
             }
         }
 

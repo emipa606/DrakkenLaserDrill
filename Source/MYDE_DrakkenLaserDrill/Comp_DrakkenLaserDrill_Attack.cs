@@ -127,20 +127,24 @@ public class Comp_DrakkenLaserDrill_Attack : ThingComp
 
             foreach (var thing in list2)
             {
-                if (thing is Building)
+                switch (thing)
                 {
-                    if (thing.Faction != Faction.OfPlayer && thing.def.useHitPoints)
+                    case Building:
                     {
-                        list3.Add(thing);
+                        if (thing.Faction != Faction.OfPlayer && thing.def.useHitPoints)
+                        {
+                            list3.Add(thing);
+                        }
+
+                        break;
                     }
-                }
-                else if (thing is Pawn pawn && pawn.Faction != Faction.OfPlayer &&
-                         !pawn.IsPrisoner && (!pawn.Downed || ifAttackDown) && pawn is
-                         {
-                             Dead: false, Destroyed: false
-                         })
-                {
-                    list3.Add(pawn);
+                    case Pawn pawn when pawn.Faction != Faction.OfPlayer &&
+                                        !pawn.IsPrisoner && (!pawn.Downed || ifAttackDown) && pawn is
+                                        {
+                                            Dead: false, Destroyed: false
+                                        }:
+                        list3.Add(pawn);
+                        break;
                 }
             }
 
@@ -182,10 +186,7 @@ public class Comp_DrakkenLaserDrill_Attack : ThingComp
                 var realPos2 = new Vector2(drawPos2.x, drawPos2.z);
                 ((Building_DrakkenLaserDrill_Beacon)GenSpawn.Spawn(building_DrakkenLaserDrill_Beacon, position2, Map))
                     .CheckSpawn(Building_DrakkenLaserDrill, realPos2, list3, thing2);
-                if (Building_DrakkenLaserDrill != null)
-                {
-                    Building_DrakkenLaserDrill.Building_DrakkenLaserDrill_Beacon = building_DrakkenLaserDrill_Beacon;
-                }
+                Building_DrakkenLaserDrill?.Building_DrakkenLaserDrill_Beacon = building_DrakkenLaserDrill_Beacon;
             }
         }, delegate(LocalTargetInfo Target)
         {

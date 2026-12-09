@@ -5,9 +5,9 @@ using Verse;
 namespace MYDE_DrakkenLaserDrill;
 
 [HarmonyPatch(typeof(IncidentWorker_RaidEnemy), "TryExecuteWorker")]
-internal class IncidentWorker_RaidEnemy_TryExecuteWorker
+internal static class IncidentWorker_RaidEnemy_TryExecuteWorker
 {
-    private static void Postfix()
+    public static void Postfix()
     {
         var list = Find.CurrentMap.listerThings.ThingsOfDef(MYDE_ThingDefOf.MYDE_Building_DrakkenLaserDrill);
         if (list.Count <= 0)

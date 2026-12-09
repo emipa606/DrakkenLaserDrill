@@ -18,9 +18,6 @@ public class Comp_DrakkenLaserDrill_Attack_CrossMap : ThingComp
         ContentFinder<Texture2D>.Get("DrakkenLaserDrill_Icon/AllAttack _CrossMap");
 
     private static readonly Texture2D Tex_Laser = ContentFinder<Texture2D>.Get("DrakkenLaserDrill_Laser/Laser");
-    private readonly float MinLaser_Alpha = 0.6f;
-
-    private readonly float MinLaser_Width = 0.3f;
 
     private readonly float MinLaserPos_A_Range_Limit = 0.4f;
 
@@ -33,6 +30,9 @@ public class Comp_DrakkenLaserDrill_Attack_CrossMap : ThingComp
     private readonly float MinLaserPos_E_Range_Limit = 0.4f;
 
     private readonly float MinLaserPos_F_Range_Limit = 0.4f;
+    private readonly float MinLaser_Alpha = 0.6f;
+
+    private readonly float MinLaser_Width = 0.3f;
 
     private IntVec3 FirstPos;
 
@@ -254,20 +254,24 @@ public class Comp_DrakkenLaserDrill_Attack_CrossMap : ThingComp
 
             foreach (var thing in list2)
             {
-                if (thing is Building)
+                switch (thing)
                 {
-                    if (thing.Faction != Faction.OfPlayer && thing.def.useHitPoints)
+                    case Building:
                     {
-                        list3.Add(thing);
+                        if (thing.Faction != Faction.OfPlayer && thing.def.useHitPoints)
+                        {
+                            list3.Add(thing);
+                        }
+
+                        break;
                     }
-                }
-                else if (thing is Pawn pawn && pawn.Faction != Faction.OfPlayer &&
-                         !pawn.IsPrisoner && (!pawn.Downed || ifAttackDown) && pawn is
-                         {
-                             Dead: false, Destroyed: false
-                         })
-                {
-                    list3.Add(pawn);
+                    case Pawn pawn when pawn.Faction != Faction.OfPlayer &&
+                                        !pawn.IsPrisoner && (!pawn.Downed || ifAttackDown) && pawn is
+                                        {
+                                            Dead: false, Destroyed: false
+                                        }:
+                        list3.Add(pawn);
+                        break;
                 }
             }
 
@@ -306,11 +310,8 @@ public class Comp_DrakkenLaserDrill_Attack_CrossMap : ThingComp
                 ((Building_DrakkenLaserDrill_Beacon_CrossMap)GenSpawn.Spawn(building_DrakkenLaserDrill_Beacon_CrossMap,
                     position, TargetMap)).CheckSpawn(Building_DrakkenLaserDrill, realPos, list3, thing, num7,
                     vector3_By_AngleFlat, num9);
-                if (Building_DrakkenLaserDrill != null)
-                {
-                    Building_DrakkenLaserDrill.Building_DrakkenLaserDrill_Beacon_CrossMap =
-                        building_DrakkenLaserDrill_Beacon_CrossMap;
-                }
+                Building_DrakkenLaserDrill?.Building_DrakkenLaserDrill_Beacon_CrossMap =
+                    building_DrakkenLaserDrill_Beacon_CrossMap;
             }
         }, delegate(LocalTargetInfo Target)
         {
@@ -483,11 +484,8 @@ public class Comp_DrakkenLaserDrill_Attack_CrossMap : ThingComp
                     vector3_By_AngleFlat, num4);
             }
 
-            if (building_DrakkenLaserDrill != null)
-            {
-                building_DrakkenLaserDrill.Building_DrakkenLaserDrill_Beacon_CrossMap =
-                    building_DrakkenLaserDrill_Beacon_CrossMap;
-            }
+            building_DrakkenLaserDrill?.Building_DrakkenLaserDrill_Beacon_CrossMap =
+                building_DrakkenLaserDrill_Beacon_CrossMap;
         }
         else
         {
@@ -561,20 +559,27 @@ public class Comp_DrakkenLaserDrill_Attack_CrossMap : ThingComp
     private void Get_MinLaserPos_A_Pos()
     {
         var building_DrakkenLaserDrill = parent as Building_DrakkenLaserDrill;
-        if (MinLaserPos_A_UpOrDown)
+        switch (MinLaserPos_A_UpOrDown)
         {
-            MinLaserPos_A_Range -= 0.01f;
-            if (MinLaserPos_A_Range <= 0f - MinLaserPos_A_Range_Limit)
+            case true:
             {
-                MinLaserPos_A_UpOrDown = false;
+                MinLaserPos_A_Range -= 0.01f;
+                if (MinLaserPos_A_Range <= 0f - MinLaserPos_A_Range_Limit)
+                {
+                    MinLaserPos_A_UpOrDown = false;
+                }
+
+                break;
             }
-        }
-        else if (!MinLaserPos_A_UpOrDown)
-        {
-            MinLaserPos_A_Range += 0.01f;
-            if (MinLaserPos_A_Range >= MinLaserPos_A_Range_Limit)
+            case false:
             {
-                MinLaserPos_A_UpOrDown = true;
+                MinLaserPos_A_Range += 0.01f;
+                if (MinLaserPos_A_Range >= MinLaserPos_A_Range_Limit)
+                {
+                    MinLaserPos_A_UpOrDown = true;
+                }
+
+                break;
             }
         }
 
@@ -602,20 +607,27 @@ public class Comp_DrakkenLaserDrill_Attack_CrossMap : ThingComp
     private void Get_MinLaserPos_B_Pos()
     {
         var building_DrakkenLaserDrill = parent as Building_DrakkenLaserDrill;
-        if (MinLaserPos_B_UpOrDown)
+        switch (MinLaserPos_B_UpOrDown)
         {
-            MinLaserPos_B_Range -= 0.01f;
-            if (MinLaserPos_B_Range <= 0f - MinLaserPos_B_Range_Limit)
+            case true:
             {
-                MinLaserPos_B_UpOrDown = false;
+                MinLaserPos_B_Range -= 0.01f;
+                if (MinLaserPos_B_Range <= 0f - MinLaserPos_B_Range_Limit)
+                {
+                    MinLaserPos_B_UpOrDown = false;
+                }
+
+                break;
             }
-        }
-        else if (!MinLaserPos_B_UpOrDown)
-        {
-            MinLaserPos_B_Range += 0.01f;
-            if (MinLaserPos_B_Range >= MinLaserPos_B_Range_Limit)
+            case false:
             {
-                MinLaserPos_B_UpOrDown = true;
+                MinLaserPos_B_Range += 0.01f;
+                if (MinLaserPos_B_Range >= MinLaserPos_B_Range_Limit)
+                {
+                    MinLaserPos_B_UpOrDown = true;
+                }
+
+                break;
             }
         }
 
@@ -643,20 +655,27 @@ public class Comp_DrakkenLaserDrill_Attack_CrossMap : ThingComp
     private void Get_MinLaserPos_C_Pos()
     {
         var building_DrakkenLaserDrill = parent as Building_DrakkenLaserDrill;
-        if (MinLaserPos_C_UpOrDown)
+        switch (MinLaserPos_C_UpOrDown)
         {
-            MinLaserPos_C_Range -= 0.01f;
-            if (MinLaserPos_C_Range <= 0f - MinLaserPos_C_Range_Limit)
+            case true:
             {
-                MinLaserPos_C_UpOrDown = false;
+                MinLaserPos_C_Range -= 0.01f;
+                if (MinLaserPos_C_Range <= 0f - MinLaserPos_C_Range_Limit)
+                {
+                    MinLaserPos_C_UpOrDown = false;
+                }
+
+                break;
             }
-        }
-        else if (!MinLaserPos_C_UpOrDown)
-        {
-            MinLaserPos_C_Range += 0.01f;
-            if (MinLaserPos_C_Range >= MinLaserPos_C_Range_Limit)
+            case false:
             {
-                MinLaserPos_C_UpOrDown = true;
+                MinLaserPos_C_Range += 0.01f;
+                if (MinLaserPos_C_Range >= MinLaserPos_C_Range_Limit)
+                {
+                    MinLaserPos_C_UpOrDown = true;
+                }
+
+                break;
             }
         }
 
@@ -684,20 +703,27 @@ public class Comp_DrakkenLaserDrill_Attack_CrossMap : ThingComp
     private void Get_MinLaserPos_D_Pos()
     {
         var building_DrakkenLaserDrill = parent as Building_DrakkenLaserDrill;
-        if (MinLaserPos_D_UpOrDown)
+        switch (MinLaserPos_D_UpOrDown)
         {
-            MinLaserPos_D_Range -= 0.01f;
-            if (MinLaserPos_D_Range <= 0f - MinLaserPos_D_Range_Limit)
+            case true:
             {
-                MinLaserPos_D_UpOrDown = false;
+                MinLaserPos_D_Range -= 0.01f;
+                if (MinLaserPos_D_Range <= 0f - MinLaserPos_D_Range_Limit)
+                {
+                    MinLaserPos_D_UpOrDown = false;
+                }
+
+                break;
             }
-        }
-        else if (!MinLaserPos_D_UpOrDown)
-        {
-            MinLaserPos_D_Range += 0.01f;
-            if (MinLaserPos_D_Range >= MinLaserPos_D_Range_Limit)
+            case false:
             {
-                MinLaserPos_D_UpOrDown = true;
+                MinLaserPos_D_Range += 0.01f;
+                if (MinLaserPos_D_Range >= MinLaserPos_D_Range_Limit)
+                {
+                    MinLaserPos_D_UpOrDown = true;
+                }
+
+                break;
             }
         }
 
@@ -725,20 +751,27 @@ public class Comp_DrakkenLaserDrill_Attack_CrossMap : ThingComp
     private void Get_MinLaserPos_E_Pos()
     {
         var building_DrakkenLaserDrill = parent as Building_DrakkenLaserDrill;
-        if (MinLaserPos_E_UpOrDown)
+        switch (MinLaserPos_E_UpOrDown)
         {
-            MinLaserPos_E_Range -= 0.01f;
-            if (MinLaserPos_E_Range <= 0f - MinLaserPos_E_Range_Limit)
+            case true:
             {
-                MinLaserPos_E_UpOrDown = false;
+                MinLaserPos_E_Range -= 0.01f;
+                if (MinLaserPos_E_Range <= 0f - MinLaserPos_E_Range_Limit)
+                {
+                    MinLaserPos_E_UpOrDown = false;
+                }
+
+                break;
             }
-        }
-        else if (!MinLaserPos_E_UpOrDown)
-        {
-            MinLaserPos_E_Range += 0.01f;
-            if (MinLaserPos_E_Range >= MinLaserPos_E_Range_Limit)
+            case false:
             {
-                MinLaserPos_E_UpOrDown = true;
+                MinLaserPos_E_Range += 0.01f;
+                if (MinLaserPos_E_Range >= MinLaserPos_E_Range_Limit)
+                {
+                    MinLaserPos_E_UpOrDown = true;
+                }
+
+                break;
             }
         }
 
@@ -766,20 +799,27 @@ public class Comp_DrakkenLaserDrill_Attack_CrossMap : ThingComp
     private void Get_MinLaserPos_F_Pos()
     {
         var building_DrakkenLaserDrill = parent as Building_DrakkenLaserDrill;
-        if (MinLaserPos_F_UpOrDown)
+        switch (MinLaserPos_F_UpOrDown)
         {
-            MinLaserPos_F_Range -= 0.01f;
-            if (MinLaserPos_F_Range <= 0f - MinLaserPos_F_Range_Limit)
+            case true:
             {
-                MinLaserPos_F_UpOrDown = false;
+                MinLaserPos_F_Range -= 0.01f;
+                if (MinLaserPos_F_Range <= 0f - MinLaserPos_F_Range_Limit)
+                {
+                    MinLaserPos_F_UpOrDown = false;
+                }
+
+                break;
             }
-        }
-        else if (!MinLaserPos_F_UpOrDown)
-        {
-            MinLaserPos_F_Range += 0.01f;
-            if (MinLaserPos_F_Range >= MinLaserPos_F_Range_Limit)
+            case false:
             {
-                MinLaserPos_F_UpOrDown = true;
+                MinLaserPos_F_Range += 0.01f;
+                if (MinLaserPos_F_Range >= MinLaserPos_F_Range_Limit)
+                {
+                    MinLaserPos_F_UpOrDown = true;
+                }
+
+                break;
             }
         }
 

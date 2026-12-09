@@ -78,13 +78,14 @@ public class MYDE_DrakkenLaserDrill_Setting_Main : Mod
 
         if (Widgets.ButtonImage(butRect, tex))
         {
-            if (MYDE_DrakkenLaserDrill_Setting.IfShowMessage)
+            switch (MYDE_DrakkenLaserDrill_Setting.IfShowMessage)
             {
-                MYDE_DrakkenLaserDrill_Setting.IfShowMessage = false;
-            }
-            else if (!MYDE_DrakkenLaserDrill_Setting.IfShowMessage)
-            {
-                MYDE_DrakkenLaserDrill_Setting.IfShowMessage = true;
+                case true:
+                    MYDE_DrakkenLaserDrill_Setting.IfShowMessage = false;
+                    break;
+                case false:
+                    MYDE_DrakkenLaserDrill_Setting.IfShowMessage = true;
+                    break;
             }
         }
 
@@ -113,13 +114,14 @@ public class MYDE_DrakkenLaserDrill_Setting_Main : Mod
 
         if (Widgets.ButtonImage(butRect2, tex2))
         {
-            if (MYDE_DrakkenLaserDrill_Setting.IfIgnoreMapRange)
+            switch (MYDE_DrakkenLaserDrill_Setting.IfIgnoreMapRange)
             {
-                MYDE_DrakkenLaserDrill_Setting.IfIgnoreMapRange = false;
-            }
-            else if (!MYDE_DrakkenLaserDrill_Setting.IfIgnoreMapRange)
-            {
-                MYDE_DrakkenLaserDrill_Setting.IfIgnoreMapRange = true;
+                case true:
+                    MYDE_DrakkenLaserDrill_Setting.IfIgnoreMapRange = false;
+                    break;
+                case false:
+                    MYDE_DrakkenLaserDrill_Setting.IfIgnoreMapRange = true;
+                    break;
             }
         }
 

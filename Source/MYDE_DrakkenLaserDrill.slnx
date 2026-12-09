@@ -15,4 +15,9 @@
   <Folder Name="/XML/About/">
     <File Path="../About/about.xml" />
   </Folder>
+  <Folder Name="/XML/Languages/English/Keyed/">
+    <File Path="../Languages/English/Keyed/0416Update.xml" />
+    <File Path="../Languages/English/Keyed/DllString.xml" />
+    <File Path="../Languages/English/Keyed/NewDllString.xml" />
+  </Folder>
 </Solution>

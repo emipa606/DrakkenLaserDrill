@@ -172,13 +172,14 @@ public class ITab_ColorChange : ITab
         butRect.y += 0f;
         if (Widgets.ButtonImage(butRect, tex))
         {
-            if (Building_DrakkenLaserDrill.IfAttackDown)
+            switch (Building_DrakkenLaserDrill.IfAttackDown)
             {
-                Building_DrakkenLaserDrill.IfAttackDown = false;
-            }
-            else if (!Building_DrakkenLaserDrill.IfAttackDown)
-            {
-                Building_DrakkenLaserDrill.IfAttackDown = true;
+                case true:
+                    Building_DrakkenLaserDrill.IfAttackDown = false;
+                    break;
+                case false:
+                    Building_DrakkenLaserDrill.IfAttackDown = true;
+                    break;
             }
         }
 
